@@ -17,6 +17,15 @@ build direct kinematic from the used robot in dependency of dq
 2) keep end effector z value between 0.1 and 0.5:  
 `b3 = lambda x: direct_kinematic(x)[2] - 0.1`
 `b4 = lambda x: 0.5 - direct_kinematic(x)[2]`
+3) hold distance to an obstacle:  
+`def b3(x):`  
+`ee_x, ee_y, ee_z = direct_kinematic(x)`  
+`distance_x = obstacle_x - ee_x`  
+`distance_y = obstacle_y - ee_y`  
+`distance_z = obstacle_z - ee_z`  
+`distance_norm = sqrt(distance_x**2+distance_y**2+distance_z**2)`  
+`scene.distance_to_obstacle = distance_norm`  
+`return distance_norm - 0.1`  
 
 * Necessary auxiliary function `direct_kinematic`  
 Direct kinematic from base to end effector in dependency from current dq. x correspond to dq.  
