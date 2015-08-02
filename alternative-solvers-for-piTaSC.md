@@ -28,8 +28,7 @@ build direct kinematic from the used robot in dependency of dq
 `return distance_norm - 0.1`  
 
 * Necessary auxiliary function `direct_kinematic`  
-Direct kinematic from base to end effector in dependency from current dq. x correspond to dq.  
-Example for Kuka LBR4:  
+Direct kinematic from base to end effector in dependency from current dq. x correspond to dq. This function has to be created for the used robot including the mounted tool. Example for Kuka LBR4:  
 `def direct_kinematic(x):`   
 `T1 = np.dot(scene.links[0].transform_offset,kin.TransformRotZ(scene.measurements['joint_1']+2.8407+ x[0]))`  
 `T2 = np.dot(scene.links[1].transform_offset,kin.TransformRotZ(scene.measurements['joint_2']+ x[1]))`  
@@ -44,10 +43,8 @@ Example for Kuka LBR4:
 `## return x,y,z of end effector`  
 `return T[0,3],T[1,3],T[2,3]`  
 
-* Add and removeinequalities from the `ieqcons` list:  
+* Add and remove inequalities from the `ieqcons` list:  
 `solver.add_inequality([b1,b2,b3,...])`  
 `solver.remove_inequality([b1,b2,b3,...])`  
 
 ## Switching tasks to avoid obstacles
-
-## fill
