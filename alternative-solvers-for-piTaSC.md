@@ -16,7 +16,7 @@ build direct kinematic from the used robot in dependency of dq
 `b2 = lambda x: np.array( scene.links[0].limit_max - (scene.measurements['joint_1'] + x[0]) )`  
 2) keep end effector z value between 0.1 and 0.5:  
 `b3 = lambda x: direct_kinematic(x)[2] - 0.1`
-`b4 = lambda x: 0.5 - direct_kinematic(x)[2]`
+`b4 = lambda x: 0.5 - direct_kinematic(x)[2]`  
 3) hold distance to an obstacle:  
 `def b3(x):`  
 `ee_x, ee_y, ee_z = direct_kinematic(x)`  
@@ -44,6 +44,9 @@ Example for Kuka LBR4:
 `## return x,y,z of end effector`  
 `return T[0,3],T[1,3],T[2,3]`  
 
+* Add and removeinequalities from the `ieqcons` list:  
+`solver.add_inequality([b1,b2,b3,...])`  
+`solver.remove_inequality([b1,b2,b3,...])`  
 
 ## Switching tasks to avoid obstacles
 
