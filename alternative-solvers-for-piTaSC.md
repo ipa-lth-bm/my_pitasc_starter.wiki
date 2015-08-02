@@ -11,12 +11,30 @@ For example:
 build direct kinematic from the used robot in dependency of dq
 
 * Usage examples:  
-1) keep all joint 1 between limit_min and limit_max:  
+1) keep joint 1 between limit_min and limit_max:  
 `b1 = lambda x: np.array( (scene.measurements['joint_1'] + x[0]) - scene.links[0].limit_min )`  
 `b2 = lambda x: np.array( scene.links[0].limit_max - (scene.measurements['joint_1'] + x[0]) )`  
 2) keep end effector z value between 0.1 and 0.5:  
 `b3 = lambda x: direct_kinematic(x)[2] - 0.1`
 `b4 = lambda x: 0.5 - direct_kinematic(x)[2]`
+
+* Necessary auxiliary function `direct_kinematic`  
+Direct kinematic from base to end effector in dependency from current dq. x correspond to dq.  
+Example for Kuka LBR4:  
+`def direct_kinematic(x):`   
+`T1 = np.dot(scene.links[0].transform_offset,kin.TransformRotZ(scene.measurements['joint_1']+2.8407+ x[0]))`  
+`T2 = np.dot(scene.links[1].transform_offset,kin.TransformRotZ(scene.measurements['joint_2']+ x[1]))`  
+`T3 = np.dot(scene.links[2].transform_offset,kin.TransformRotZ(scene.measurements['joint_3']+ x[2]))`  
+`T4 = np.dot(scene.links[3].transform_offset,kin.TransformRotZ(scene.measurements['joint_4']+ x[3]))`  
+`T5 = np.dot(scene.links[4].transform_offset,kin.TransformRotZ(scene.measurements['joint_5']+ x[4]))`  
+`T6 = np.dot(scene.links[5].transform_offset,kin.TransformRotZ(scene.measurements['joint_6']+ x[5]))`  
+`T7 = np.dot(scene.links[6].transform_offset,kin.TransformRotZ(scene.measurements['joint_7']+ x[6]))`  
+`T8 = scene.links[7].transform`  
+`T9 = kin.TransformRPY(0,0,0.106,0,0,0) #transform for gripper simple_pole`  
+`T = T1.dot(T2).dot(T3).dot(T4).dot(T5).dot(T6).dot(T7).dot(T8).dot(T9)`  
+`## return x,y,z of end effector`  
+`return T[0,3],T[1,3],T[2,3]`  
+
 
 ## Switching tasks to avoid obstacles
 
