@@ -47,4 +47,11 @@ Direct kinematic from base to end effector in dependency from current dq. x corr
 `solver.add_inequality([b1,b2,b3,...])`  
 `solver.remove_inequality([b1,b2,b3,...])`  
 
+* **Line of action for usage:**
+    1. `start_up_script.py`
+        - Define a dedicated callable function for each desired inequality. Either as a lambda function or a "full" python function. Make sure that there is a return value, like mentioned above.
+        - Define a auxiliary function for the used robots direct kinematic.
+        - Create an object from the solver_fmin_slsqp 
+
 ## Switching tasks to avoid obstacles
+Will be added soon!
